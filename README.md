@@ -1,8 +1,12 @@
-# Kalimera support
+# Hellenify website
 
-Support and privacy pages for the Kalimera iOS app (Modern Greek, A1–C2).
+The website of Hellenify, the iOS app for learning Modern Greek from A1 to C2: https://hellenify.com.au
 
-- Support: https://amcesarios.github.io/kalimera-support/
-- Privacy policy: https://amcesarios.github.io/kalimera-support/privacy.html
+- Home: https://hellenify.com.au/
+- Support: https://hellenify.com.au/support.html
+- Privacy policy: https://hellenify.com.au/privacy.html
 
-To report a problem, open an issue in this repository.
+Plain HTML and CSS, served by GitHub Pages from `main`. (The repository keeps its old name, so the
+earlier amcesarios.github.io/kalimera-support/ links forward to the new domain.)
+
+Questions or problems: support@hellenify.com.au
