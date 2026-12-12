@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -16,71 +16,315 @@
 <meta property="og:image:alt" content="Hellenify: learn Greek, from your first letter to fluency. Three iPhone screens from the app.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://hellenify.com.au/">
-<meta name="theme-color" content="#F9F5EF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F2836" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFF7E6">
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/merriweather.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Merriweather;font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/merriweather.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Montserrat;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{color-scheme:light;
+ --aegean:#001C57;--hblue:#00316E;--sky:#64B5F6;--ivory:#FFF7E6;--olive:#6B8F1A;--olivel:#A8C63F;--gold:#D4AF37;
+ --bg:#FFF7E6;--bg2:#FFFFFF;--ink:#001540;
+ --soft:#4a5878;--line:#eadfc6;--h:#001C57;
+ --cut:#FFF7E6;--btn:#6B8F1A;--btnink:#fff}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Merriweather,Georgia,serif;color:var(--h);margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
+.lock{display:flex;align-items:center;gap:12px;text-decoration:none}
+.lock .tile{width:40px;height:40px}
+.lock b{font:900 22px/1 Merriweather,serif;color:var(--h);display:block}
+.lock small{display:flex;align-items:center;gap:6px;font:600 9px/1 Montserrat;letter-spacing:.28em;color:var(--olive);margin-top:4px}
+.lock small::before,.lock small::after{content:"";height:1px;width:10px;background:currentColor}
+.links{display:flex;align-items:center;gap:22px;font-weight:500;font-size:15px}
+.links a{text-decoration:none;color:var(--soft);padding:10px 2px}.links a:hover{color:var(--h)}
+/* app tile */
+.tile{border-radius:24%;background:linear-gradient(160deg,#00316E,var(--aegean));display:grid;place-items:center;color:var(--ivory);--cut:var(--aegean);flex:none}
+.tile svg{width:78%;height:78%}
+img{display:block;max-width:100%;height:auto}
+.lockimg{height:44px;width:auto}
+.hero .logo{width:clamp(260px,34vw,420px);margin:0 auto}
+.divider{display:flex;align-items:center;gap:18px;max-width:1240px;margin:0 auto}
+.divider span{flex:1;height:1px;background:#001C5733}.divider img{width:min(280px,60vw)}
+.sprig{width:44px;margin-bottom:12px}
+.bul{width:18px;flex:none;margin-top:3px}
+.freeicon{width:clamp(96px,12vw,140px);margin:0 auto 22px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.fwm{height:72px;width:auto}
+.inapp{padding-top:0}
+.more{grid-template-columns:repeat(3,minmax(0,230px));padding-bottom:0}
+.more .shot:nth-child(even){transform:none}
+
+/* hero: split */
+.hero{position:relative;padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(30px,4vw,56px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .logo{width:clamp(200px,22vw,280px);margin:0 0 4px -10px}
+.eyebrow{font:600 12px/1 Montserrat;letter-spacing:.24em;text-transform:uppercase;color:var(--olive);display:flex;align-items:center;gap:10px;margin:18px 0 14px}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(34px,4.4vw,56px);line-height:1.1;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--olive)}
+.lede{max-width:46ch;margin:18px 0 0;color:var(--soft);font-size:17px}
+form{display:flex;gap:10px;max-width:500px;margin:28px 0 0;padding:6px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px -18px rgba(0,28,87,.45)}
+input{flex:1;font:16px Montserrat;border:0;background:transparent;color:var(--ink);padding:12px 14px;border-radius:10px;min-height:48px}
+input:focus{outline:2px solid var(--sky)}
+button,.btn{font:600 16px Montserrat;cursor:pointer;border:0;border-radius:11px;min-height:48px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.join{background:var(--btn);color:var(--btnink);padding:0 22px;white-space:nowrap;transition:filter .15s}
+.join:hover{filter:brightness(1.08)}.join:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.links a.navjoin{min-height:40px;font-size:14px;padding:0 16px;color:#fff}.links a.navjoin:hover{color:#fff}
+.small{margin:12px 0 0;font-size:13px;color:var(--soft);letter-spacing:.02em}
+.fine{margin:6px 0 0;font-size:14px;color:var(--soft)}.fine a{color:var(--h);font-weight:600}
+.ok{max-width:500px;margin:28px 0 0;padding:16px 18px;border-radius:16px;background:color-mix(in srgb,var(--olivel) 24%,var(--bg2));border:1px solid var(--olivel);font-weight:500}
+.ok[hidden],form[hidden]{display:none}
+.fan{position:relative;height:clamp(440px,46vw,600px)}
+.fan .ph{position:absolute;top:50%;left:50%;width:clamp(180px,17vw,236px);border-radius:38px;background:#001B3A;padding:8px;box-shadow:0 34px 60px -26px rgba(0,21,64,.6),inset 0 0 0 1px #00316E}
+.fan .ph:nth-child(1){transform:translate(-118%,-46%) rotate(-9deg) scale(.86);z-index:1}
+.fan .ph:nth-child(2){transform:translate(-50%,-52%);z-index:3}
+.fan .ph:nth-child(3){transform:translate(18%,-46%) rotate(9deg) scale(.86);z-index:2}
+.fan::before{content:"";position:absolute;inset:12% 8%;border-radius:50%;background:radial-gradient(closest-side,#00316E33,transparent);z-index:0}
+.shotimg{display:block;width:100%;height:auto;border-radius:31px}
+.scroll{display:flex;flex-direction:column;align-items:center;gap:8px;margin:clamp(10px,2vw,24px) auto 0;font:600 11px/1 Montserrat;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);text-decoration:none;width:max-content}
+.scroll::after{content:"";width:1px;height:34px;background:linear-gradient(var(--soft),transparent)}
+/* divider */
+.divider{display:flex;align-items:center;gap:18px;max-width:1240px;margin:0 auto}
+.divider span{flex:1;height:1px;background:#001C5733}.divider img{width:min(280px,60vw)}
+.keyw{padding:0 max(5vw,16px)}
+/* section heads */
+.head{max-width:720px;margin:0 auto 44px;text-align:center}
+.head h2{font-size:clamp(28px,3.4vw,42px);line-height:1.15}
+.head p{color:var(--soft);margin:14px 0 0;font-size:17px}
+.kicker{display:block;font:600 12px/1 Montserrat;letter-spacing:.24em;text-transform:uppercase;color:var(--olive);margin-bottom:14px}
+/* numbers band */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px;margin:0 auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:clamp(22px,3vw,36px) 16px;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font:900 clamp(56px,7vw,88px)/1 Merriweather,serif;color:var(--h);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:10px;font-weight:600;color:var(--olive);letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.stat p{margin:6px auto 0;max-width:24ch;color:var(--soft);font-size:15px}
+/* numbered feature rows */
+.rows{display:grid;gap:clamp(56px,8vw,110px)}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.frow:nth-child(even) .fshots{order:2}
+.count{font:600 13px/1 Montserrat;letter-spacing:.2em;color:var(--soft);display:flex;align-items:center;gap:12px}
+.count b{color:var(--h)}
+.count::after{content:"";flex:1;max-width:120px;height:1px;background:var(--line)}
+.ftag{display:block;margin:22px 0 10px;font:600 12px/1 Montserrat;letter-spacing:.24em;text-transform:uppercase;color:var(--olive)}
+.frow h3{font-size:clamp(26px,2.8vw,36px);line-height:1.15}
+.frow p{color:var(--soft);font-size:17px;margin:14px 0 0;max-width:48ch}
+.frow ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px;max-width:48ch}
+.frow li{display:flex;gap:12px;align-items:flex-start;padding-top:12px;border-top:1px solid var(--line)}
+.bul{width:18px;flex:none;margin-top:3px}
+.fshots{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,2vw,26px);padding:clamp(24px,3vw,40px);background:none}
+.fshots .ph{width:min(240px,44%);border-radius:36px;background:#001B3A;padding:7px;box-shadow:0 28px 46px -24px rgba(0,21,64,.55),inset 0 0 0 1px #00316E}
+.fshots.one .ph{width:min(250px,64%)}
+.fshots .ph+.ph{margin-top:36px}
+/* trust */
+.free{background:var(--aegean);color:var(--ivory);position:relative;overflow:hidden}
+.free h2{color:var(--ivory)}.free .head p{color:#c9d6f0}.free .kicker{color:var(--olivel)}
+.freeicon{width:clamp(84px,9vw,112px);margin:0 auto 22px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1040px;margin:0 auto}
+.trust article{border:1px solid #00316E;border-radius:20px;padding:26px;background:#ffffff08}
+.trust .n{font:600 12px/1 Montserrat;letter-spacing:.2em;color:var(--gold)}
+.trust h3{color:var(--ivory);font-size:20px;margin:14px 0 8px}
+.trust p{margin:0;color:#c9d6f0;font-size:15.5px}
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:960px;margin:0 auto}
+.plan{border-radius:24px;padding:clamp(24px,3vw,36px);background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
+.plan h3{font-size:26px}.plan .sub{color:var(--soft);margin:6px 0 20px}
+.plan ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:12px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.price{font:900 34px/1 Merriweather,serif;color:var(--h);margin-bottom:4px}
+.plus{background:linear-gradient(165deg,#00316E,#001C57 55%,#001540);color:var(--ivory);border:2px solid var(--gold);position:relative}
+.plus h3,.plus .price{color:var(--ivory)}.plus .sub{color:#c9d6f0}
+.pill{position:absolute;top:-14px;right:24px;background:var(--gold);color:#3b2e05;font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px}
+.opt{display:grid;gap:10px;margin:0 0 24px}
+.opt div{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:#ffffff12;border:1px solid #ffffff22;font-weight:500}
+.opt em{font-style:normal;color:var(--gold);font-weight:600;white-space:nowrap;font-size:14px}
+.b2{margin-top:auto;padding:0 20px;width:100%}
+.b2.o{background:transparent;border:2px solid var(--btn);color:var(--h)}
+.b2.g{background:var(--gold);color:#2e2405}
+.legal{max-width:960px;margin:22px auto 0;text-align:center;font-size:13px;color:var(--soft)}
+/* faq */
+.faq{max-width:820px;margin:0 auto;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;font:700 18px/1.35 Merriweather,serif;color:var(--h)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:500 22px/1 Montserrat;color:var(--olive);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
+.faq details p{margin:0 4px 22px;color:var(--soft);max-width:64ch}
+/* closing */
+.close{text-align:center;background:linear-gradient(180deg,var(--bg),#f6e9cc)}
+.close img{width:clamp(70px,8vw,96px);margin:0 auto 20px}
+.close h2{font-size:clamp(32px,4.4vw,54px);line-height:1.1}
+.close h2 em{font-style:normal;color:var(--olive)}
+.close p{color:var(--soft);font-size:17px;margin:16px auto 28px;max-width:44ch}
+.close .join{padding:0 30px}
+/* footer */
+footer{background:#001540;color:#c9d6f0;padding:clamp(44px,5vw,64px) max(5vw,16px) 28px}
+.foot{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+.fwm{height:72px;width:auto}
+.foot p{margin:14px 0 0;font-size:14px;max-width:32ch}
+.foot h4{margin:0 0 14px;font:600 12px/1 Montserrat;letter-spacing:.22em;text-transform:uppercase;color:var(--olivel)}
+.foot nav{display:grid;gap:10px}
+footer a{text-decoration:none;color:#c9d6f0}footer a:hover{color:#fff}
+.fbot{max-width:1240px;margin:40px auto 0;padding-top:20px;border-top:1px solid #ffffff1f;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:13px}
+.mock{background:#001C57;color:#FFF7E6;text-align:center;font-size:13px;padding:7px 16px}
+@media(max-width:900px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center}
+ .hero .logo{margin:0 auto 4px}.eyebrow{justify-content:center}.hero h1,.lede,form,.ok{margin-left:auto;margin-right:auto}
+ .fan{height:clamp(380px,90vw,520px)}.fan .ph{width:clamp(160px,34vw,220px)}
+ .frow{grid-template-columns:minmax(0,1fr)}.frow:nth-child(even) .fshots{order:0}
+ .trust{grid-template-columns:minmax(0,1fr)}
+ .foot{grid-template-columns:repeat(3,minmax(0,1fr))}.foot>div:first-child{grid-column:1/-1}}
+@media(max-width:640px){
+ .prices{grid-template-columns:minmax(0,1fr)}form{flex-direction:column}.links a.hide{display:none}
+ .stats{grid-template-columns:minmax(0,1fr)}.stat+.stat{border-left:0;border-top:1px solid var(--line)}
+ .fan .ph:nth-child(1){transform:translate(-104%,-46%) rotate(-8deg) scale(.8)}.fan .ph:nth-child(3){transform:translate(4%,-46%) rotate(8deg) scale(.8)}
+ .foot{grid-template-columns:repeat(2,minmax(0,1fr))}.pill{right:16px}}
+@media(prefers-reduced-motion:no-preference){
+ .fan .ph{animation:rise .9s both cubic-bezier(.2,.7,.2,1)}.fan .ph:nth-child(1){animation-delay:.1s}.fan .ph:nth-child(3){animation-delay:.2s}
+ @keyframes rise{from{opacity:0;translate:0 40px}}
+ .js .reveal{opacity:0;translate:0 26px;transition:opacity .7s,translate .7s cubic-bezier(.2,.7,.2,1)}.js .reveal.in{opacity:1;translate:0 0}
+ html{scroll-behavior:smooth}}
+.skip{position:absolute;left:-9999px;top:8px;z-index:9;background:var(--aegean);color:#fff;padding:10px 16px;border-radius:10px}.skip:focus{left:12px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.cta .join{padding:0 26px}
+.ghostbtn{background:transparent;border:2px solid var(--line);color:var(--h);padding:0 22px}.ghostbtn:hover{border-color:var(--olive)}
+@media(max-width:900px){.cta{justify-content:center}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./" aria-label="Hellenify home"><img src="icon.png" alt=""><span class="wordmark">hellenify</span></a>
-    <nav aria-label="Main"><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+
+<a class="skip" href="#top">Skip to main content</a>
+<header><div class="nav">
+ <a href="#top"><img class="lockimg" src="brand/lockup.png" width="338" height="82" alt="Hellenify, learn Greek"></a>
+ <nav class="links"><a class="hide" href="#features">Features</a><a class="hide" href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn join navjoin" href="#join">Join the waitlist</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div>
+  <img class="logo" src="brand/logo-hero.png" width="601" height="286" alt="Hellenify, learn Greek">
+  <div class="eyebrow">Coming soon to iPhone and iPad</div>
+  <h1>Learn Greek, from your first letter to <em lang="el">ευχέρεια</em>.</h1>
+  <p class="lede">Short lessons, natural Greek voices, real stories and exam practice, with a companion who grows alongside you.</p>
+  <div class="cta" id="join">
+   <a class="btn join" href="mailto:support@hellenify.com.au?subject=Hellenify%20waitlist">Join the waitlist</a>
+   <a class="btn ghostbtn" href="mailto:support@hellenify.com.au">Ask us anything</a>
   </div>
-</header>
+  <p class="small">Free to start · All of A1 free for good · No account needed</p>
+  <p class="fine">Email us and we’ll let you know the day Hellenify opens. <a href="#faq">Read the FAQ</a></p>
+ </div>
+ <div class="fan" role="img" aria-label="Three screens from the app"><div class="ph"><img class="shotimg" src="shots/pairs.jpg" width="600" height="1304" alt="Matching pairs exercise with Greek greetings and their English meanings"></div><div class="ph"><img class="shotimg" src="shots/journey.jpg" width="600" height="1304" alt="Journey screen showing A1 Unit 1 Hello and Unit 2 Numbers"></div><div class="ph"><img class="shotimg" src="shots/correct.jpg" width="600" height="1304" alt="Exercise asking what καληνύχτα means, with good night marked correct"></div></div>
+</div>
+<a class="scroll" href="#numbers">Scroll</a>
+</section>
 
-<main id="main">
-  <section class="hero wrap">
-    <span class="eyebrow">Modern Greek · A1 to C2</span>
-    <h1>Learn Greek, from your first letter to <span lang="el">ευχέρεια</span>.</h1>
-    <p class="lead">Short lessons, natural Greek voices, stories and real exam practice, with a companion who grows up with you as your Greek does.</p>
-    <div class="cta">
-      <span class="badge" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1.5h10A2.5 2.5 0 0 1 19.5 4v16a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 20V4A2.5 2.5 0 0 1 7 1.5Zm0 2a.5.5 0 0 0-.5.5v16a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V4a.5.5 0 0 0-.5-.5h-2.2a1 1 0 0 1-.8.6h-3a1 1 0 0 1-.8-.6H7Zm3 15h4a1 1 0 1 1 0 2h-4a1 1 0 1 1 0-2Z"/></svg><span><small>Coming soon to</small><b>iPhone and iPad</b></span></span>
-      <a class="ghost" href="mailto:support@hellenify.com.au">Ask us anything</a>
-    </div>
 
-    <div class="screens" role="region" aria-label="Screens from the app" tabindex="0">
-      <figure><div class="phone"><img src="images/today.webp" width="600" height="1299" alt="The Today screen: Καλημέρα, Maria, with Μυρτώ on the beach and the next lesson, Letter teams, 75% done."></div>
-        <figcaption>A little every day<span>Your companion keeps you going</span></figcaption></figure>
-      <figure><div class="phone"><img src="images/journey.webp" width="600" height="1299" alt="The Journey: a winding path of lessons through Arrival, from The alphabet to Hello! Γεια σου!" loading="lazy"></div>
-        <figcaption>One path, six levels<span>From the alphabet to fluency</span></figcaption></figure>
-      <figure><div class="phone"><img src="images/exercise.webp" width="600" height="1299" alt="A listening exercise: How does this sound? ει, with four answers to choose from." loading="lazy"></div>
-        <figcaption>Hear it, then answer<span>Every word is voiced</span></figcaption></figure>
-      <figure><div class="phone"><img src="images/story.webp" width="600" height="1299" alt="A story: At Kostas’s café, with each speaker’s lines and a button to listen to the whole story." loading="lazy"></div>
-        <figcaption>Stories and role-plays<span>Real Greek, in context</span></figcaption></figure>
-    </div>
-  </section>
+<section class="band" id="numbers"><div class="wrap">
+ <div class="head reveal"><span class="kicker">One app, the whole way</span><h2>Most apps stop at the basics. Hellenify keeps going.</h2></div>
+ <div class="stats reveal">
+  <div class="stat"><b data-to="6">6</b><span>Levels</span><p>From A1 to C2, on the official exam syllabus.</p></div>
+  <div class="stat"><b data-to="1">1</b><span>Level free for good</span><p>All of A1, with lessons, stories and a mock exam.</p></div>
+  <div class="stat"><b data-to="0">0</b><span>Ads</span><p>No ads, no tracking, nothing between you and your lessons.</p></div>
+ </div>
+</div></section>
 
-  <section class="wrap">
-    <h2 class="section-title">Everything you need to speak Greek</h2>
-    <p class="section-sub">Hellenify follows the A1–C2 syllabus of the Certificate of Attainment in Greek, the official exam, one short lesson at a time.</p>
-    <div class="features">
-      <article class="feature"><div class="ico" aria-hidden="true">🏛️</div><h3>Six levels, A1 to C2</h3><p>From the alphabet and your first <span lang="el">Γεια σου!</span> to debating like a local, with a short level test to move on.</p></article>
-      <article class="feature"><div class="ico" aria-hidden="true">🧒</div><h3>A companion who grows up with you</h3><p>Choose <span lang="el">Άρης</span> or <span lang="el">Μυρτώ</span>. They start as children on the beach and grow up as you climb the levels.</p></article>
-      <article class="feature"><div class="ico" aria-hidden="true">🔊</div><h3>Natural Greek voices</h3><p>Every word, sentence and story is voiced, with a different voice for each person you meet. It all works offline.</p></article>
-      <article class="feature"><div class="ico" aria-hidden="true">🔁</div><h3>Reviews that remember for you</h3><p>Spaced repetition brings each word back just before you’d forget it, so what you learn stays learned.</p></article>
-      <article class="feature"><div class="ico" aria-hidden="true">💬</div><h3>Stories, role-plays and exams</h3><p>Listen to stories, talk your way through everyday situations, and practise mock exams in the real format.</p></article>
-      <article class="feature"><div class="ico" aria-hidden="true">🇬🇷</div><h3>More Greek as you go</h3><p>Menus and instructions switch to Greek as your level rises, so the app itself becomes part of the lesson.</p></article>
-    </div>
-  </section>
+<section class="band" id="features" style="padding-top:0"><div class="wrap">
+ <div class="head reveal"><span class="kicker">Inside the app</span><h2>Everything you need to speak Greek</h2><p>Built around the A1 to C2 syllabus of the official Certificate of Attainment in Greek.</p></div>
+ <div class="rows">
+<article class="frow reveal">
+ <div><div class="count"><span><b>01</b> / 05</span></div><span class="ftag">Your path</span><h3>Six levels, one clear path</h3><p>Work through the A1 to C2 syllabus unit by unit, with a level test before you move up.</p><ul><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">From the alphabet to advanced debate</li><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">A companion, <span lang="el">Άρης</span> or <span lang="el">Μυρτώ</span>, who grows as you progress</li><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">Menus move into Greek as your level rises</li></ul></div>
+ <div class="fshots one"><div class="ph"><img class="shotimg" src="shots/journey.jpg" width="600" height="1304" alt="Journey screen showing A1 Unit 1 Hello and Unit 2 Numbers" loading="lazy"></div></div></article>
+<article class="frow reveal">
+ <div><div class="count"><span><b>02</b> / 05</span></div><span class="ftag">Listening</span><h3>Hear it, then answer</h3><p>Every word, sentence and story comes with natural Greek audio in distinct voices.</p><ul><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">Pick the meaning and see straight away when you are right</li><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">Audio works offline</li><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">Speaking and writing practice as you go</li></ul></div>
+ <div class="fshots "><div class="ph"><img class="shotimg" src="shots/meaning.jpg" width="600" height="1304" alt="Exercise asking what γεια σου means, with four answers" loading="lazy"></div><div class="ph"><img class="shotimg" src="shots/correct.jpg" width="600" height="1304" alt="Exercise asking what καληνύχτα means, with good night marked correct" loading="lazy"></div></div></article>
+<article class="frow reveal">
+ <div><div class="count"><span><b>03</b> / 05</span></div><span class="ftag">Practice</span><h3>Reviews that remember for you</h3><p>Spaced repetition brings words back just before you would forget them.</p><ul><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">Quick matching pairs to lock words in</li><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">Answers in a row earn bonus XP</li><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">Your own word list, always to hand</li></ul></div>
+ <div class="fshots "><div class="ph"><img class="shotimg" src="shots/pairs.jpg" width="600" height="1304" alt="Matching pairs exercise with Greek greetings and their English meanings" loading="lazy"></div><div class="ph"><img class="shotimg" src="shots/streak.jpg" width="600" height="1304" alt="Exercise showing Πολύ καλά and 10 in a row" loading="lazy"></div></div></article>
+<article class="frow reveal">
+ <div><div class="count"><span><b>04</b> / 05</span></div><span class="ftag">Real Greek</span><h3>Stories, conversations and exams</h3><p>Listening stories, everyday role-plays and mock exams in the real exam format.</p><ul><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">Conversations for everyday situations</li><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">Mock exams for every level</li><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">A grammar reference whenever you need it</li></ul></div>
+ <div class="fshots one"><div class="ph"><img class="shotimg" src="shots/practice.jpg" width="600" height="1304" alt="Practice screen listing Review, Conversations, Stories, My words, Writing and speaking, and Grammar" loading="lazy"></div></div></article>
+<article class="frow reveal">
+ <div><div class="count"><span><b>05</b> / 05</span></div><span class="ftag">Motivation</span><h3>Learn alongside others</h3><p>A weekly leaderboard keeps you coming back, with no account to make.</p><ul><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">Join through Apple Game Center</li><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">See your XP for the week</li><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">Climb the board one lesson at a time</li></ul></div>
+ <div class="fshots one"><div class="ph"><img class="shotimg" src="shots/leaderboard.jpg" width="600" height="1304" alt="Leaderboard screen showing 20 XP this week and Join with Game Center" loading="lazy"></div></div></article>
+</div>
+</div></section>
 
-  <section class="wrap">
-    <h2 class="section-title">Start free</h2>
-    <p class="section-sub">No account, no ads, no tracking. Your progress stays on your device and syncs through your own iCloud.</p>
-    <div class="plans">
-      <article class="plan"><span class="tag">Free</span><h3>Level A1</h3><ul><li>All of A1: lessons, stories, conversations and a mock exam</li><li>The grammar reference, for everyone</li><li>Everything you learn stays free to review</li></ul></article>
-      <article class="plan plus"><span class="tag">Hellenify Plus</span><h3>A2 to C2</h3><ul><li>Every level up to fluency</li><li>Monthly, or yearly with a 7-day free trial for new subscribers</li><li>Or a one-time lifetime purchase</li></ul></article>
-    </div>
-  </section>
+<section class="band free" id="trust"><div class="wrap">
+ <div class="head reveal">
+  <img class="freeicon" src="brand/app-icon.png" width="429" height="435" alt="Hellenify app icon">
+  <span class="kicker">Your Greek, your data</span><h2>Start the moment you open it</h2>
+ </div>
+ <div class="trust reveal">
+  <article><span class="n">01</span><h3>No account needed</h3><p>Open the app and start your first lesson. There is no sign-up form in the way.</p></article>
+  <article><span class="n">02</span><h3>Your progress stays yours</h3><p>It's saved on your device and syncs through your own iCloud.</p></article>
+  <article><span class="n">03</span><h3>No ads, no tracking</h3><p>Nothing is sold, shown or followed. Just you and your Greek.</p></article>
+ </div>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+ <div class="head reveal"><span class="kicker">Pricing</span><h2>Start free. Upgrade when you're ready.</h2></div>
+ <div class="prices reveal">
+  <article class="plan">
+   <h3>Free</h3><p class="sub">Everything you need to start.</p>
+   <div class="price">A1</div><p class="sub" style="margin-top:0">The whole first level, free for good</p>
+   <ul><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">All of A1: lessons, stories, conversations and a mock exam</li><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">Grammar reference</li><li><img class="bul" src="brand/sprig.png" width="97" height="104" alt="">Free review of everything you've learned</li></ul>
+   <a class="btn b2 o" href="mailto:support@hellenify.com.au?subject=Hellenify%20waitlist">Join the waitlist</a>
+  </article>
+  <article class="plan plus">
+   <span class="pill">Most complete</span>
+   <h3>Hellenify Plus</h3><p class="sub">Go all the way to fluency.</p>
+   <div class="price">A2 to C2</div><p class="sub" style="margin-top:0">Every level after A1, unlocked</p>
+   <div class="opt"><div>Monthly</div><div>Yearly <em>7-day free trial</em></div><div>Lifetime <em>One-time purchase</em></div></div>
+   <a class="btn b2 g" href="mailto:support@hellenify.com.au?subject=Hellenify%20waitlist">Join the waitlist</a>
+  </article>
+ </div>
+ <p class="legal">Monthly and yearly plans renew through your Apple ID until you cancel. Lifetime is a single purchase.</p>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="wrap">
+ <div class="head reveal"><span class="kicker">FAQ</span><h2>Before you download</h2></div>
+ <div class="faq reveal"><details><summary>When does Hellenify come out?</summary><p>We are putting the finishing touches on it now. Email us to join the waitlist and we will let you know the day it opens.</p></details><details><summary>Which devices does it work on?</summary><p>iPhone and iPad.</p></details><details><summary>Is it really free?</summary><p>Yes. All of A1 is free for good, including lessons, stories, conversations, a mock exam, the grammar reference and review. Hellenify Plus unlocks A2 to C2.</p></details><details><summary>Do I need to make an account?</summary><p>No. Your progress is saved on your device and syncs through your own iCloud.</p></details><details><summary>Which Greek does it teach?</summary><p>Modern Greek, built around the A1 to C2 syllabus of the official Certificate of Attainment in Greek.</p></details><details><summary>Can I learn offline?</summary><p>Yes. Lessons and audio work without a connection.</p></details></div>
+</div></section>
+
+<section class="band close"><div class="wrap">
+ <img src="brand/sprig.png" width="97" height="104" alt="">
+ <h2>Ready to say <em lang="el">γεια σου</em>?</h2>
+ <p>Email us to join the waitlist and be first in line when Hellenify opens.</p>
+ <a class="btn join" href="mailto:support@hellenify.com.au?subject=Hellenify%20waitlist">Join the waitlist</a>
+</div></section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <span>© 2026 Hellenify</span>
-    <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="mailto:support@hellenify.com.au">support@hellenify.com.au</a></nav>
-  </div>
+ <div class="foot">
+  <div><a href="#top"><img class="fwm" src="brand/wordmark-navy.png" width="340" height="158" alt="Hellenify, learn Greek"></a><p>Modern Greek for iPhone and iPad, from your first letter to fluency.</p></div>
+  <div><h4>The app</h4><nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav></div>
+  <div><h4>Help</h4><nav><a href="support.html">Support</a><a href="mailto:support@hellenify.com.au">support@hellenify.com.au</a></nav></div>
+  <div><h4>Legal</h4><nav><a href="privacy.html">Privacy policy</a></nav></div>
+ </div>
+ <div class="fbot"><span>© 2026 Hellenify</span><a href="#top">Back to top ↑</a></div>
 </footer>
+
+<script>
+{
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const count=el=>{const to=+el.dataset.to,from=to?0:9,t0=performance.now(),d=1200;
+ const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+if('IntersectionObserver' in window&&!calm){
+ document.documentElement.classList.add('js');
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;x.target.classList.add('in');x.target.querySelectorAll('[data-to]').forEach(count);io.unobserve(x.target)}),{threshold:.2});
+ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+}
+</script>
 </body>
 </html>
